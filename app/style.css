@@ -106,3 +106,6 @@ html.ios-app,.ios-app body{min-height:var(--app-h,100%)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* What is laid on top of each other is painted in the order it is written, in every browser */
 .box>*{z-index:0}.box>:not(.sheet,.scrim,.menu){position:relative}
+.line:has(>.bleed){margin-inline:calc(-1 * var(--bleed,16px))}
+/* On wide screens the dish photo at the top of a recipe gets a lower, wider crop */
+@media (min-width:700px){.bleed>:first-child,.bleed>:first-child :has(.dish),.bleed .dish{aspect-ratio:auto!important;width:100%!important;height:min(48vh,440px)!important}}
