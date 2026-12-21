@@ -133,3 +133,17 @@ html.ios-app,.ios-app body{min-height:var(--app-h,100%)}
 .widgets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 14px;padding-inline:var(--pad,16px)}.widget{min-width:0}
 .desk .pane .float{max-width:none}
 .widget:last-child:nth-child(odd){grid-column:1/-1}
+/* The In House KEY look (house-key.css, owner's pick for Nu-Trite 22 Dec 2026). Face and edge come in as --hk-face / --hk-edge
+   from Kotlin (houseKey / houseKeyFace / houseWell). The edge hangs 4px below the box: layout never moves, only transform,
+   box-shadow, filter and background change. Box-shadows win over the inline shadow of floating buttons on purpose. */
+:root{--hk-depth:4px;--hk-down:70ms;--hk-up:340ms;--hk-up-ease:cubic-bezier(.3,1.6,.6,1)}
+.hk-key,.hk-well,.hk-face{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hk-key{--hk-lit:rgba(255,255,255,.18);background-color:var(--hk-face)!important;box-shadow:inset 0 1px 0 var(--hk-lit),0 var(--hk-depth) 0 var(--hk-edge),0 calc(var(--hk-depth) + 3px) 8px -2px rgba(0,0,0,.28),inset 0 0 0 transparent!important;transition:transform var(--hk-up) var(--hk-up-ease),box-shadow calc(var(--hk-up)*.75) ease-out,filter calc(var(--hk-up)*.6) ease-out}
+.hk-key.hk-light{--hk-lit:rgba(255,255,255,.6)}
+.hk-key:is(:active,.hk-down):not([aria-disabled=true]){transform:translateY(var(--hk-depth));filter:brightness(.93);box-shadow:inset 0 1px 0 transparent,0 0 0 var(--hk-edge),0 1px 2px rgba(0,0,0,.3),inset 0 2px 6px rgba(0,0,0,.3)!important;transition-duration:var(--hk-down);transition-timing-function:ease-out}
+.hk-face{background-color:var(--hk-face)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 var(--hk-edge)!important}
+.hk-well{transition:transform var(--hk-up) var(--hk-up-ease),background-color var(--hk-up) ease-out,box-shadow var(--hk-up) ease-out}
+.hk-well:is(:active,.hk-down):not([aria-disabled=true]){transform:translateY(1px) scale(.97);background-color:rgba(0,0,0,.16);box-shadow:inset 0 2px 7px rgba(0,0,0,.35);transition-duration:var(--hk-down)}
+html[style*=dark] .hk-well:is(:active,.hk-down){background-color:rgba(0,0,0,.28);box-shadow:inset 0 2px 7px rgba(0,0,0,.6)}
+@media(hover:hover){.hk-key.tap:hover{filter:brightness(.97)}}
+@media(prefers-reduced-motion:reduce){.hk-key,.hk-well{transition-duration:1ms!important}.hk-key:is(:active,.hk-down),.hk-well:is(:active,.hk-down){transform:none!important}}
