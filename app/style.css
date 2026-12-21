@@ -109,3 +109,7 @@ html.ios-app,.ios-app body{min-height:var(--app-h,100%)}
 .line:has(>.bleed){margin-inline:calc(-1 * var(--bleed,16px))}
 /* On wide screens the dish photo at the top of a recipe gets a lower, wider crop */
 @media (min-width:700px){.bleed>:first-child,.bleed>:first-child :has(.dish),.bleed .dish{aspect-ratio:auto!important;width:100%!important;height:min(48vh,440px)!important}}
+.scanpage{position:absolute;inset:0;background:#101412;overflow:hidden}.scancam{position:absolute;inset:0}.scancam video{width:100%;height:100%;object-fit:cover;display:block}
+.scanframe{position:absolute;left:50%;top:calc(50% - 64px);translate:-50% -50%;height:min(calc(100% - 300px),calc((min(100vw,560px) - 56px)/.62));aspect-ratio:.62;max-width:min(calc(100% - 56px),504px);border-radius:22px;box-shadow:0 0 0 2px rgba(255,255,255,.8),0 0 0 999px rgba(0,0,0,.28);display:flex;align-items:center}
+.scantop{position:absolute;top:0;left:0;right:0}.scanbottom{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom))}
+.scanpage>.scancam,.scanpage>.scantop,.scanpage>.scanbottom{max-width:560px;margin:0 auto}
