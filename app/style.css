@@ -127,7 +127,8 @@ html.ios-app,.ios-app body{min-height:var(--app-h,100%)}
 .desk .pane.middle .layer.page .lazy>.list{padding-left:calc(var(--lw) + 16px)!important;padding-right:calc(var(--rw) + 16px)!important}
 .desk .pane.middle .lazy>.list>.line{width:100%;max-width:640px;margin-inline:auto}
 .desk .pane.middle .lazy{overflow-x:hidden;scrollbar-width:none}.desk .pane.middle .lazy::-webkit-scrollbar{display:none}.desk .pane.middle .scanpage{left:var(--lw);right:var(--rw)}
-.deskscene{position:relative;width:100%;align-self:stretch}.deskscene>.backdrop{position:absolute;top:0;left:calc(-1 * var(--lw) - (100vw - 84px - var(--lw) - var(--rw) - 100%) / 2);width:calc(100vw - 84px);z-index:-1;pointer-events:none}
+.deskscene{width:100%;align-self:stretch}
+.desk .pane.middle>.backdrop{position:absolute;inset:0;pointer-events:none}.desk .pane.middle>.layer.page{background:transparent!important}
 .desk .pane.left .bleed>:first-child,.desk .pane.left .bleed>:first-child :has(.dish),.desk .pane.left .bleed .dish{height:auto!important;aspect-ratio:4/3!important}
 .widgets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px 14px;padding-inline:var(--pad,16px)}.widget{min-width:0}
 .desk .pane .float{max-width:none}
