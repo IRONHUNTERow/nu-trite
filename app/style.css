@@ -79,7 +79,7 @@ html.ios-app,.ios-app body{min-height:var(--app-h,100%)}
 .dockbar{position:absolute!important;left:0;right:0;bottom:calc(clamp(8px,2.6vw,14px) + env(safe-area-inset-bottom,0px));height:auto!important;display:grid;place-items:center;z-index:4;pointer-events:none}
 .dock{position:relative;pointer-events:auto;padding:clamp(5px,1.55vw,8px);--w:clamp(48px,14.4vw,72px);--h:clamp(44px,12.3vw,60px)}
 .dock>.place{width:var(--w);height:var(--h);place-items:center;flex:none}.dock .icon{width:clamp(20px,5.65vw,28px);height:clamp(20px,5.65vw,28px)}.dock .plus{width:var(--h);height:var(--h)}
-.dock>.spot{position:absolute;width:var(--w);height:var(--h);border-radius:99px;transition:translate var(--motion-move-time) var(--motion-move)}.dock>.place{position:relative}
+.dock>.place{position:relative}
 .notes{position:absolute;left:16px;right:16px;display:grid;justify-items:center;z-index:6;pointer-events:none}.notes>*{pointer-events:auto;max-width:100%}
 .notes.low{bottom:calc(96px + env(safe-area-inset-bottom,0px))}.notes.mid{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.notes.high{bottom:calc(136px + env(safe-area-inset-bottom,0px))}
 .bird{width:100%;height:100%;transform-origin:50% 96%}.bird.still{animation:breathe 1.7s ease-in-out infinite alternate}.bird.slow{animation:breathe 2.6s ease-in-out infinite alternate}
@@ -145,5 +145,21 @@ html.ios-app,.ios-app body{min-height:var(--app-h,100%)}
 .hk-well{transition:transform var(--hk-up) var(--hk-up-ease),background-color var(--hk-up) ease-out,box-shadow var(--hk-up) ease-out}
 .hk-well:is(:active,.hk-down):not([aria-disabled=true]){transform:translateY(1px) scale(.97);background-color:rgba(0,0,0,.16);box-shadow:inset 0 2px 7px rgba(0,0,0,.35);transition-duration:var(--hk-down)}
 html[style*=dark] .hk-well:is(:active,.hk-down){background-color:rgba(0,0,0,.28);box-shadow:inset 0 2px 7px rgba(0,0,0,.6)}
+/* A picked option clears its dent at once: the thumb slides in underneath (owner's video, 24 Dec 2026) */
+.hk-well:is([aria-checked=true],[aria-selected=true]),.hk-well:is([aria-checked=true],[aria-selected=true]):is(:active,.hk-down):not([aria-disabled=true]){background-color:transparent;box-shadow:none;transition:transform var(--hk-up) var(--hk-up-ease),background-color 40ms linear,box-shadow 0s}
+/* Dock and sidebar places (house-key.css .hk-pop, owner 24 Dec 2026): flat until picked, then an accent key that stands up. ::before is the edge and stays put, ::after is the face, and what's inside moves with it. The picked place is aria-selected. */
+.hk-pop{--hk-rise:5px;--hk-sink:2px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;isolation:isolate;background-color:transparent;color:var(--hk-flat);transition:color 120ms ease-out 110ms,background-color 260ms ease-out,box-shadow 260ms ease-out}
+.hk-pop>*{color:inherit!important}
+.hk-pop::before,.hk-pop::after{content:'';position:absolute;z-index:-1;inset:0;border-radius:inherit;opacity:0;pointer-events:none}
+.hk-pop::before{background:var(--hk-edge);box-shadow:0 0 0 1.5px rgba(0,0,0,.3),0 4px 8px -1px rgba(0,0,0,.5);transition:opacity 120ms ease-out 110ms}
+.hk-pop::after{background:var(--hk-face);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:translate 130ms cubic-bezier(.5,0,.8,1),opacity 120ms ease-out 110ms}
+.hk-pop>*{transition:translate 130ms cubic-bezier(.5,0,.8,1)}
+.hk-pop[aria-selected=true]{color:var(--hk-on-accent);transition:color 50ms linear,background-color 60ms linear,box-shadow 60ms linear}
+.hk-pop[aria-selected=true]::before{opacity:1;transition:opacity 50ms linear}
+.hk-pop[aria-selected=true]::after{opacity:1;translate:0 calc(var(--hk-rise)*-1);transition:translate var(--hk-up) var(--hk-up-ease),opacity 50ms linear}
+.hk-pop[aria-selected=true]>*{translate:0 calc(var(--hk-rise)*-1);transition:translate var(--hk-up) var(--hk-up-ease)}
+.hk-pop:is(:active,.hk-down){background-color:rgba(0,0,0,.3);box-shadow:inset 0 3px 7px rgba(0,0,0,.6);transition-duration:var(--hk-down);transition-delay:0s}
+.hk-pop:is(:active,.hk-down)::after,.hk-pop:is(:active,.hk-down)>*{translate:0 var(--hk-sink);transition:translate var(--hk-down) ease-out,opacity 50ms linear}
+.hk-pop:is(:active,.hk-down)::after{box-shadow:inset 0 3px 7px rgba(0,0,0,.4)}
 @media(hover:hover){.hk-key.tap:hover{filter:brightness(.97)}}
-@media(prefers-reduced-motion:reduce){.hk-key,.hk-well{transition-duration:1ms!important}.hk-key:is(:active,.hk-down),.hk-well:is(:active,.hk-down){transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hk-key,.hk-well{transition-duration:1ms!important}.hk-key:is(:active,.hk-down),.hk-well:is(:active,.hk-down){transform:none!important}.hk-pop,.hk-pop::before,.hk-pop::after{transition:opacity 150ms linear,color 150ms linear!important}.hk-pop:not([aria-selected=true]):is(:active,.hk-down)>*{translate:none!important}.hk-pop[aria-selected=true]:is(:active,.hk-down)::after,.hk-pop[aria-selected=true]:is(:active,.hk-down)>*{translate:0 calc(var(--hk-rise)*-1)!important}}
